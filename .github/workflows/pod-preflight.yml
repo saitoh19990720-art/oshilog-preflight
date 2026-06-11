@@ -1,0 +1,26 @@
+name: POD preflight checks
+
+on:
+  workflow_dispatch: {}
+  push:
+    paths:
+      - 'assets/**'
+      - 'preflight.py'
+      - '.github/workflows/pod-preflight.yml'
+  pull_request:
+    paths:
+      - 'assets/**'
+      - 'preflight.py'
+
+permissions:
+  contents: read   # 検証して落とすだけ。書き込み権限は不要（最小権限）
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run POD preflight (sha256 / dims / geometry+bleed / color)
+        run: python3 preflight.py

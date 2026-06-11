@@ -1,0 +1,28 @@
+{
+  "version": "2026-06-11",
+  "project": "oshilog",
+  "vendor_min_bleed_mm": 3,
+  "ci_checks": [
+    "sha256_present",
+    "sha256_match",
+    "file_dims_match",
+    "geometry_bleed_match",
+    "bleed_min",
+    "color_profile_allowed",
+    "format_profile_integrity"
+  ],
+  "assets": [
+    {
+      "filename": "assets/oshilog_printful_a6_front_v1_300_srgb.png",
+      "vendor": "printful",
+      "format": "png",
+      "dpi": 300,
+      "color_profile": "sRGB",
+      "size_mm": { "w": 105, "h": 148 },
+      "bleed_mm": 3,
+      "safe_area_mm": 3,
+      "pixel_dims": { "width": 1311, "height": 1819 },
+      "sha256": "4f41a4d5c925dbf594a95dc72e20270d4829e1a28df8baee8be1af97c1b74e50"
+    }
+  ]
+}
